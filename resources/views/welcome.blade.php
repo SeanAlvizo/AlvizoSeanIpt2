@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <title>MyApp · Modern Laravel Starter</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <style>
-        /* Small overrides for the landing page */
+        /* Page accents */
         .hero {
-            padding: 6rem 0;
-            background: linear-gradient(180deg, rgba(13,110,253,0.08), rgba(13,110,253,0.02));
+            padding: 6rem 0 4rem 0;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(79,70,229,.12), transparent 60%),
+                        radial-gradient(1000px 500px at 90% 0%, rgba(14,165,233,.10), transparent 60%);
         }
         .feature-icon {
             width: 64px;
@@ -30,10 +34,15 @@
         }
         /* Improve discoverability for action buttons inside the table */
         #profilesTable .btn-edit, #profilesTable .btn-delete { cursor: pointer; }
+        /* Profiles UI refinements */
+        .table-sticky thead th { position: sticky; top: 0; background: var(--bs-body-bg); z-index: 2; }
+        .table-compact td, .table-compact th { padding-top: .5rem; padding-bottom: .5rem; }
+        .table-nowrap td, .table-nowrap th { white-space: nowrap; }
+        #profilesSearch { max-width: 360px; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#">MyApp</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
@@ -56,18 +65,19 @@
 
     <header class="hero">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-7">
-                    <h1 class="display-5 fw-bold">A simple starter UI for your Laravel app</h1>
-                    <p class="lead text-muted">Clean, responsive and ready to connect to your backend. Customize components below to suit your project.</p>
-                    <p>
-                        <a class="btn btn-primary btn-lg me-2" href="#" role="button">Get Started</a>
-                        <a class="btn btn-outline-secondary btn-lg" href="#about" role="button">Learn more</a>
-                    </p>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill text-bg-primary mb-3">New</span>
+                    <h1 class="display-5 fw-bold mb-3">Build beautiful apps faster with a modern Laravel starter</h1>
+                    <p class="lead text-muted">Pre-configured Bootstrap 5, clean components, and a slick theme. Connect your API and ship.</p>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a class="btn btn-primary btn-lg" href="#features" role="button">Explore Features</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="#about" role="button">Learn More</a>
+                    </div>
                 </div>
-                <div class="col-md-5 text-center mt-4 mt-md-0">
-                    <div class="shadow-sm rounded p-4 bg-white">
-                        <img src="/css/app.css" alt="placeholder" style="max-width:100%;height:200px;object-fit:cover;" />
+                <div class="col-lg-5">
+                    <div class="shadow bg-white rounded-4 p-2 p-md-3">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Hero preview" style="width:100%;height:320px;object-fit:cover;border-radius:14px;" />
                     </div>
                 </div>
             </div>
@@ -83,20 +93,26 @@
                 </div>
             </div>
             <div class="row g-4">
-                <div class="col-md-4 text-center">
-                    <div class="feature-icon mx-auto mb-3">⚡</div>
-                    <h5>Fast setup</h5>
-                    <p class="text-muted">Includes Bootstrap, tooling and sensible defaults.</p>
+                <div class="col-md-4">
+                    <div class="h-100 p-4 border rounded-4 bg-white shadow-sm">
+                        <div class="feature-icon mb-3">⚡</div>
+                        <h5 class="mb-2">Fast setup</h5>
+                        <p class="text-muted mb-0">Bootstrap 5, Laravel Mix and sensible defaults out of the box.</p>
+                    </div>
                 </div>
-                <div class="col-md-4 text-center">
-                    <div class="feature-icon mx-auto mb-3">🔒</div>
-                    <h5>Secure</h5>
-                    <p class="text-muted">Auth scaffolding and secure defaults ready to use.</p>
+                <div class="col-md-4">
+                    <div class="h-100 p-4 border rounded-4 bg-white shadow-sm">
+                        <div class="feature-icon mb-3">🔒</div>
+                        <h5 class="mb-2">Secure</h5>
+                        <p class="text-muted mb-0">Hardened defaults and patterns to keep your app safe.</p>
+                    </div>
                 </div>
-                <div class="col-md-4 text-center">
-                    <div class="feature-icon mx-auto mb-3">⚙️</div>
-                    <h5>Customizable</h5>
-                    <p class="text-muted">Easily adapt styles and components to match your brand.</p>
+                <div class="col-md-4">
+                    <div class="h-100 p-4 border rounded-4 bg-white shadow-sm">
+                        <div class="feature-icon mb-3">🎨</div>
+                        <h5 class="mb-2">Themed</h5>
+                        <p class="text-muted mb-0">A fresh palette and typography based on Inter & Indigo.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -104,13 +120,20 @@
 
     <section id="about" class="py-5 bg-light">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
                     <h3 class="fw-bold">About this starter</h3>
-                    <p class="text-muted">This is a small, clean landing page using Bootstrap and Laravel Mix. Replace sections or wire up dynamic data as needed.</p>
+                    <p class="text-muted">A lightweight landing experience with a profiles CRUD modal wired to your API. Tweak the theme in one file and ship quickly.</p>
+                    <ul class="text-muted mb-0">
+                        <li>Bootstrap 5 theme variables for easy branding</li>
+                        <li>Responsive layout and components</li>
+                        <li>Modal-based profiles management</li>
+                    </ul>
                 </div>
-                <div class="col-md-6 text-center">
-                    <div class="p-4 bg-white rounded shadow-sm">Replace with screenshots or app preview</div>
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white rounded-4 shadow-sm text-center">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Preview" style="width:100%;height:260px;object-fit:cover;border-radius:12px;" />
+                    </div>
                 </div>
             </div>
         </div>
@@ -132,43 +155,50 @@
                                 <div class="col-lg-4">
                                     <div class="card mb-3">
                                         <div class="card-body">
-                                            <h5 class="card-title">Create Profile</h5>
-                                              <form id="profileForm">
-                                                <div class="mb-2">
-                                                    <label class="form-label">First name</label>
-                                                    <input type="text" name="fname" class="form-control" required />
+                                            <h5 class="card-title">Profile Details</h5>
+                                              <form id="profileForm" novalidate>
+                                                <div class="row g-3">
+                                                    <div class="col-sm-6">
+                                                        <label class="form-label">First name</label>
+                                                        <input type="text" name="fname" class="form-control" required minlength="2" placeholder="Juan" />
+                                                        <div class="invalid-feedback">Please enter at least 2 characters.</div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label class="form-label">Last name</label>
+                                                        <input type="text" name="lname" class="form-control" required minlength="2" placeholder="Dela Cruz" />
+                                                        <div class="invalid-feedback">Please enter at least 2 characters.</div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label">Email</label>
+                                                        <input type="email" name="email" class="form-control" required placeholder="name@example.com" />
+                                                        <div class="invalid-feedback">Please provide a valid email.</div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label class="form-label">Phone</label>
+                                                        <input type="text" name="phone" class="form-control" placeholder="09xx xxx xxxx" />
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label class="form-label">Age</label>
+                                                        <input type="number" name="age" class="form-control" min="0" />
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label">Address</label>
+                                                        <input type="text" name="address" class="form-control" placeholder="Street, City, Province" />
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label class="form-label">Gender</label>
+                                                        <select name="gender" class="form-select">
+                                                            <option value="">Select</option>
+                                                            <option value="male">Male</option>
+                                                            <option value="female">Female</option>
+                                                            <option value="other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-12 d-flex align-items-center gap-2">
+                                                        <button class="btn btn-primary" type="submit" id="submitBtn">Create</button>
+                                                        <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditBtn">Cancel</button>
+                                                    </div>
                                                 </div>
-                                                <div class="mb-2">
-                                                    <label class="form-label">Last name</label>
-                                                    <input type="text" name="lname" class="form-control" required />
-                                                </div>
-                                                <div class="mb-2">
-                                                    <label class="form-label">Email</label>
-                                                    <input type="email" name="email" class="form-control" required />
-                                                </div>
-                                                <div class="mb-2">
-                                                    <label class="form-label">Phone</label>
-                                                    <input type="text" name="phone" class="form-control" />
-                                                </div>
-                                                <div class="mb-2">
-                                                    <label class="form-label">Address</label>
-                                                    <input type="text" name="address" class="form-control" />
-                                                </div>
-                                                <div class="mb-2">
-                                                    <label class="form-label">Age</label>
-                                                    <input type="number" name="age" class="form-control" />
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label">Gender</label>
-                                                    <select name="gender" class="form-select">
-                                                        <option value="">Select</option>
-                                                        <option value="male">Male</option>
-                                                        <option value="female">Female</option>
-                                                        <option value="other">Other</option>
-                                                    </select>
-                                                </div>
-                                                                        <button class="btn btn-primary" type="submit" id="submitBtn">Create</button>
-                                                                        <button type="button" class="btn btn-secondary ms-2 d-none" id="cancelEditBtn">Cancel</button>
                                             </form>
                                         </div>
                                     </div>
@@ -176,9 +206,15 @@
                                 <div class="col-lg-8">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="card-title">Existing Profiles</h5>
+                                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                                <h5 class="card-title mb-0">Existing Profiles</h5>
+                                                <div class="d-flex gap-2">
+                                                    <input id="profilesSearch" type="search" class="form-control" placeholder="Search name, email, phone">
+                                                    <button class="btn btn-outline-secondary" id="profilesRefreshBtn" type="button">Refresh</button>
+                                                </div>
+                                            </div>
                                             <div class="table-responsive">
-                                                <table class="table table-striped" id="profilesTable">
+                                                <table class="table table-hover table-striped align-middle table-compact table-nowrap table-sticky" id="profilesTable">
                                                     <thead>
                                                         <tr>
                                                             <th>#</th>
@@ -214,31 +250,37 @@
 
     <script>
         // Simple client-side code to load and create profiles via the API
+        let cachedProfiles = [];
+
         async function fetchProfiles() {
             try {
                 console.debug('fetchProfiles: start');
                 const res = await fetch('/api/profiles', { headers: { 'Accept': 'application/json' } });
-                const data = await res.json();
-                const tbody = document.querySelector('#profilesTable tbody');
-                tbody.innerHTML = '';
-                    data.forEach((p, i) => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${i + 1}</td>
-                        <td>${p.fname} ${p.lname}</td>
-                        <td>${p.email}</td>
-                        <td>${p.phone || ''}</td>
-                        <td>
-                            <button type="button" class="btn btn-sm btn-warning me-2 btn-edit" data-id="${p.id}">Edit</button>
-                            <button type="button" class="btn btn-sm btn-danger btn-delete" data-id="${p.id}">Delete</button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-                console.debug('fetchProfiles: rendered', data.length, 'rows');
+                cachedProfiles = await res.json();
+                renderProfiles(cachedProfiles);
+                console.debug('fetchProfiles: loaded', cachedProfiles.length, 'rows');
             } catch (err) {
                 console.error('fetchProfiles error', err);
             }
+        }
+
+        function renderProfiles(data) {
+            const tbody = document.querySelector('#profilesTable tbody');
+            tbody.innerHTML = '';
+            data.forEach((p, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td>${p.fname} ${p.lname}</td>
+                    <td>${p.email}</td>
+                    <td>${p.phone || ''}</td>
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-warning me-2 btn-edit" data-id="${p.id}">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete" data-id="${p.id}">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
         async function createProfile(formData) {
@@ -373,8 +415,15 @@
         document.addEventListener('DOMContentLoaded', function () {
             const form = document.getElementById('profileForm');
             const cancelBtn = document.getElementById('cancelEditBtn');
+            const searchInput = document.getElementById('profilesSearch');
+            const refreshBtn = document.getElementById('profilesRefreshBtn');
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                // client-side validation
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
                 const fd = new FormData(form);
                 if (editingId) {
                     updateProfile(editingId, fd);
@@ -430,6 +479,24 @@
                     return;
                 }
             });
+
+            // Search / filter
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    const q = searchInput.value.toLowerCase();
+                    const filtered = cachedProfiles.filter(p => {
+                        const name = `${p.fname || ''} ${p.lname || ''}`.toLowerCase();
+                        return name.includes(q) || (p.email || '').toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q);
+                    });
+                    renderProfiles(filtered);
+                });
+            }
+
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', function () {
+                    fetchProfiles();
+                });
+            }
         });
     </script>
 
