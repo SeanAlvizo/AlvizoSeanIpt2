@@ -14,3 +14,19 @@ require('./bootstrap');
 
 
 require('./components/Routers');
+
+// Expose page initializers when needed in blade views
+try {
+  const dash = require('./app/pages/dashboard');
+  const fac = require('./app/pages/faculty');
+  const stu = require('./app/pages/students');
+  const set = require('./app/pages/settings');
+  window.AdminPages = {
+    initDashboard: dash.initDashboard,
+    initFacultyPage: fac.initFacultyPage,
+    initStudentsPage: stu.initStudentsPage,
+    initSettings: set.initSettings,
+  };
+} catch (e) {
+  // ignore if modules not found during early builds
+}

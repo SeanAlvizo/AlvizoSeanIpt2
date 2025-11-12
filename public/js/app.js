@@ -75003,6 +75003,1669 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 __webpack_require__(/*! ./components/Routers */ "./resources/js/components/Routers.js");
 
+// Expose page initializers when needed in blade views
+try {
+  var dash = __webpack_require__(/*! ./app/pages/dashboard */ "./resources/js/app/pages/dashboard.js");
+  var fac = __webpack_require__(/*! ./app/pages/faculty */ "./resources/js/app/pages/faculty.js");
+  var stu = __webpack_require__(/*! ./app/pages/students */ "./resources/js/app/pages/students.js");
+  var set = __webpack_require__(/*! ./app/pages/settings */ "./resources/js/app/pages/settings.js");
+  window.AdminPages = {
+    initDashboard: dash.initDashboard,
+    initFacultyPage: fac.initFacultyPage,
+    initStudentsPage: stu.initStudentsPage,
+    initSettings: set.initSettings
+  };
+} catch (e) {
+  // ignore if modules not found during early builds
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/api/client.js":
+/*!****************************************!*\
+  !*** ./resources/js/app/api/client.js ***!
+  \****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   API: () => (/* binding */ API),
+/* harmony export */   getJSON: () => (/* binding */ getJSON)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function getJSON(_x) {
+  return _getJSON.apply(this, arguments);
+}
+function _getJSON() {
+  _getJSON = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(url) {
+    var res;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          _context.n = 1;
+          return fetch(url, {
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+        case 1:
+          res = _context.v;
+          if (res.ok) {
+            _context.n = 2;
+            break;
+          }
+          throw new Error('Request failed: ' + res.status);
+        case 2:
+          _context.n = 3;
+          return res.json();
+        case 3:
+          return _context.a(2, _context.v);
+      }
+    }, _callee);
+  }));
+  return _getJSON.apply(this, arguments);
+}
+function postJSON(_x2, _x3) {
+  return _postJSON.apply(this, arguments);
+}
+function _postJSON() {
+  _postJSON = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(url, body) {
+    var res, text, data, msg, parts;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.n) {
+        case 0:
+          _context2.n = 1;
+          return fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        case 1:
+          res = _context2.v;
+          _context2.n = 2;
+          return res.text();
+        case 2:
+          text = _context2.v;
+          try {
+            data = text ? JSON.parse(text) : null;
+          } catch (e) {/* ignore */}
+          if (res.ok) {
+            _context2.n = 3;
+            break;
+          }
+          msg = 'HTTP ' + res.status;
+          if (data) {
+            if (data.errors && _typeof(data.errors) === 'object') {
+              // flatten first few validation messages for readability
+              parts = [];
+              Object.keys(data.errors).forEach(function (field) {
+                var arr = data.errors[field];
+                if (Array.isArray(arr) && arr.length) {
+                  parts.push(arr[0]);
+                }
+              });
+              if (parts.length) msg = parts.join('\n');
+            } else if (data.message) {
+              msg = data.message;
+            } else {
+              try {
+                msg = JSON.stringify(data);
+              } catch (_) {}
+            }
+          } else if (text) {
+            msg = text;
+          }
+          throw new Error(msg);
+        case 3:
+          return _context2.a(2, data);
+      }
+    }, _callee2);
+  }));
+  return _postJSON.apply(this, arguments);
+}
+function putJSON(_x4, _x5) {
+  return _putJSON.apply(this, arguments);
+}
+function _putJSON() {
+  _putJSON = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(url, body) {
+    var res, text, data, msg, parts;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.n) {
+        case 0:
+          _context3.n = 1;
+          return fetch(url, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        case 1:
+          res = _context3.v;
+          _context3.n = 2;
+          return res.text();
+        case 2:
+          text = _context3.v;
+          try {
+            data = text ? JSON.parse(text) : null;
+          } catch (e) {/* ignore */}
+          if (res.ok) {
+            _context3.n = 3;
+            break;
+          }
+          msg = 'HTTP ' + res.status;
+          if (data) {
+            if (data.errors && _typeof(data.errors) === 'object') {
+              parts = [];
+              Object.keys(data.errors).forEach(function (field) {
+                var arr = data.errors[field];
+                if (Array.isArray(arr) && arr.length) {
+                  parts.push(arr[0]);
+                }
+              });
+              if (parts.length) msg = parts.join('\n');
+            } else if (data.message) {
+              msg = data.message;
+            } else {
+              try {
+                msg = JSON.stringify(data);
+              } catch (_) {}
+            }
+          } else if (text) {
+            msg = text;
+          }
+          throw new Error(msg);
+        case 3:
+          return _context3.a(2, data);
+      }
+    }, _callee3);
+  }));
+  return _putJSON.apply(this, arguments);
+}
+var API = {
+  stats: function stats() {
+    return getJSON('/api/stats');
+  },
+  faculty: function faculty() {
+    return getJSON('/api/faculty');
+  },
+  students: function students() {
+    return getJSON('/api/students');
+  },
+  createFaculty: function createFaculty(body) {
+    return postJSON('/api/faculty', body);
+  },
+  createStudent: function createStudent(body) {
+    return postJSON('/api/students', body);
+  },
+  updateFaculty: function updateFaculty(id, body) {
+    return putJSON("/api/faculty/".concat(id), body);
+  },
+  updateStudent: function updateStudent(id, body) {
+    return putJSON("/api/students/".concat(id), body);
+  },
+  deleteFaculty: function deleteFaculty(id) {
+    return fetch("/api/faculty/".concat(id), {
+      method: 'DELETE',
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(function (r) {
+      if (!r.ok && r.status !== 204) throw new Error('Delete failed');
+    });
+  },
+  deleteStudent: function deleteStudent(id) {
+    return fetch("/api/students/".concat(id), {
+      method: 'DELETE',
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(function (r) {
+      if (!r.ok && r.status !== 204) throw new Error('Delete failed');
+    });
+  },
+  restoreFaculty: function restoreFaculty(id) {
+    return postJSON("/api/faculty/".concat(id, "/restore"), {});
+  },
+  restoreStudent: function restoreStudent(id) {
+    return postJSON("/api/students/".concat(id, "/restore"), {});
+  }
+};
+
+/***/ }),
+
+/***/ "./resources/js/app/components/facultyTable.js":
+/*!*****************************************************!*\
+  !*** ./resources/js/app/components/facultyTable.js ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderFacultyRows: () => (/* binding */ renderFacultyRows)
+/* harmony export */ });
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function renderFacultyRows(rows) {
+  var tbody = document.querySelector('#facultyTable tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  var _iterator = _createForOfIteratorHelper(rows),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var r = _step.value;
+      var tr = document.createElement('tr');
+      tr.dataset.dept = r.department;
+      tr.dataset.name = (r.name || '').toLowerCase();
+      tr.dataset.status = r.status;
+      tr.dataset.email = r.email || '';
+      tr.innerHTML = "\n      <td>".concat(r.code || r.id, "</td>\n      <td>").concat(r.name, "</td>\n      <td>").concat(r.department || '-', "</td>\n      <td>").concat(r.status === 'active' ? '<span class="status-badge status-active">Active</span>' : '<span class="status-badge status-inactive">Inactive</span>', "</td>\n      <td class=\"text-nowrap\">\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-primary me-2 js-edit\">Edit</button>\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-warning me-2 js-archive\">").concat(r.archived ? 'Restore' : 'Archive', "</button>\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-danger js-delete\">Delete</button>\n      </td>\n    ");
+      tbody.appendChild(tr);
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/components/studentsTable.js":
+/*!******************************************************!*\
+  !*** ./resources/js/app/components/studentsTable.js ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderStudentRows: () => (/* binding */ renderStudentRows)
+/* harmony export */ });
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function renderStudentRows(rows) {
+  var tbody = document.querySelector('#studentsTable tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  var _iterator = _createForOfIteratorHelper(rows),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var r = _step.value;
+      var tr = document.createElement('tr');
+      tr.dataset.dept = r.dept;
+      tr.dataset.course = r.course;
+      tr.dataset.name = (r.name || '').toLowerCase();
+      tr.dataset.status = r.status;
+      tr.innerHTML = "\n      <td>".concat(r.student_no || r.id, "</td>\n      <td>").concat(r.name, "</td>\n      <td>").concat(r.course || '-', "</td>\n      <td>").concat(r.dept || '-', "</td>\n      <td>").concat(r.year_level || '-', "</td>\n      <td>").concat(r.status === 'active' ? '<span class="status-badge status-active">Active</span>' : '<span class="status-badge status-inactive">Inactive</span>', "</td>\n      <td class=\"text-nowrap\">\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-primary me-2 js-edit\">Edit</button>\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-warning me-2 js-archive\">").concat(r.status === 'inactive' ? 'Restore' : 'Archive', "</button>\n        <button data-id=\"").concat(r.id, "\" class=\"btn btn-sm btn-outline-danger js-delete\">Delete</button>\n      </td>\n    ");
+      tbody.appendChild(tr);
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/pages/dashboard.js":
+/*!*********************************************!*\
+  !*** ./resources/js/app/pages/dashboard.js ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initDashboard: () => (/* binding */ initDashboard)
+/* harmony export */ });
+/* harmony import */ var _api_client__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/client */ "./resources/js/app/api/client.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+function initDashboard() {
+  return _initDashboard.apply(this, arguments);
+}
+function _initDashboard() {
+  _initDashboard = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+    var s, byId, set, year, timer, _t3;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.p = _context3.n) {
+        case 0:
+          _context3.p = 0;
+          _context3.n = 1;
+          return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.stats();
+        case 1:
+          s = _context3.v;
+          byId = function byId(id) {
+            return document.getElementById(id);
+          };
+          set = function set(id, val) {
+            var el = byId(id);
+            if (el) el.textContent = val;
+          };
+          set('stat-students', s.students);
+          set('stat-faculty', s.faculty);
+          set('stat-courses', s.courses);
+          set('stat-departments', s.departments);
+          set('stat-pending', s.pending_enrollments);
+          set('stat-status', s.system_status);
+          year = document.getElementById('stat-year');
+          if (year) year.textContent = s.year;
+          _context3.n = 3;
+          break;
+        case 2:
+          _context3.p = 2;
+          _t3 = _context3.v;
+          console.error('Failed to load dashboard stats', _t3);
+        case 3:
+          // Auto-refresh when page becomes visible or every 15s
+          timer = setInterval(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+            var _s, _byId, _set, _t;
+            return _regenerator().w(function (_context) {
+              while (1) switch (_context.p = _context.n) {
+                case 0:
+                  _context.p = 0;
+                  _context.n = 1;
+                  return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.stats();
+                case 1:
+                  _s = _context.v;
+                  _byId = function _byId(id) {
+                    return document.getElementById(id);
+                  };
+                  _set = function _set(id, val) {
+                    var el = _byId(id);
+                    if (el) el.textContent = val;
+                  };
+                  _set('stat-students', _s.students);
+                  _set('stat-faculty', _s.faculty);
+                  _set('stat-courses', _s.courses);
+                  _set('stat-departments', _s.departments);
+                  _set('stat-pending', _s.pending_enrollments);
+                  _set('stat-status', _s.system_status);
+                  _context.n = 3;
+                  break;
+                case 2:
+                  _context.p = 2;
+                  _t = _context.v;
+                case 3:
+                  return _context.a(2);
+              }
+            }, _callee, null, [[0, 2]]);
+          })), 15000);
+          document.addEventListener('visibilitychange', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+            var _s2, _byId2, _set2, _t2;
+            return _regenerator().w(function (_context2) {
+              while (1) switch (_context2.p = _context2.n) {
+                case 0:
+                  if (!(document.visibilityState === 'visible')) {
+                    _context2.n = 4;
+                    break;
+                  }
+                  _context2.p = 1;
+                  _context2.n = 2;
+                  return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.stats();
+                case 2:
+                  _s2 = _context2.v;
+                  _byId2 = function _byId2(id) {
+                    return document.getElementById(id);
+                  };
+                  _set2 = function _set2(id, val) {
+                    var el = _byId2(id);
+                    if (el) el.textContent = val;
+                  };
+                  _set2('stat-students', _s2.students);
+                  _set2('stat-faculty', _s2.faculty);
+                  _set2('stat-courses', _s2.courses);
+                  _set2('stat-departments', _s2.departments);
+                  _set2('stat-pending', _s2.pending_enrollments);
+                  _set2('stat-status', _s2.system_status);
+                  _context2.n = 4;
+                  break;
+                case 3:
+                  _context2.p = 3;
+                  _t2 = _context2.v;
+                case 4:
+                  return _context2.a(2);
+              }
+            }, _callee2, null, [[1, 3]]);
+          })));
+        case 4:
+          return _context3.a(2);
+      }
+    }, _callee3, null, [[0, 2]]);
+  }));
+  return _initDashboard.apply(this, arguments);
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/pages/faculty.js":
+/*!*******************************************!*\
+  !*** ./resources/js/app/pages/faculty.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initFacultyPage: () => (/* binding */ initFacultyPage)
+/* harmony export */ });
+/* harmony import */ var _api_client__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/client */ "./resources/js/app/api/client.js");
+/* harmony import */ var _utils_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/dom */ "./resources/js/app/utils/dom.js");
+/* harmony import */ var _components_facultyTable__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/facultyTable */ "./resources/js/app/components/facultyTable.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+var renderRows = _components_facultyTable__WEBPACK_IMPORTED_MODULE_2__.renderFacultyRows;
+function initFacultyPage() {
+  return _initFacultyPage.apply(this, arguments);
+}
+function _initFacultyPage() {
+  _initFacultyPage = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+    var data, populateDepartments, _populateDepartments, addBtn, saveBtn, createBtn, tbody, _t6;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.p = _context5.n) {
+        case 0:
+          _populateDepartments = function _populateDepartments3() {
+            _populateDepartments = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+              var deps, deptFilterEl, addForm, editForm, deptSelect, _deptSelect, _t5;
+              return _regenerator().w(function (_context4) {
+                while (1) switch (_context4.p = _context4.n) {
+                  case 0:
+                    _context4.p = 0;
+                    _context4.n = 1;
+                    return fetch('/api/settings/departments', {
+                      headers: {
+                        'Accept': 'application/json'
+                      },
+                      cache: 'no-store'
+                    }).then(function (r) {
+                      return r.ok ? r.json() : [];
+                    });
+                  case 1:
+                    deps = _context4.v;
+                    deptFilterEl = document.getElementById('deptFilter');
+                    addForm = document.getElementById('addFacultyForm');
+                    editForm = document.getElementById('editFacultyForm');
+                    if (deptFilterEl) {
+                      deptFilterEl.innerHTML = '<option value="">All</option>' + deps.map(function (d) {
+                        return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+                      }).join('');
+                    }
+                    if (addForm) {
+                      deptSelect = addForm.querySelector('select[name="department"]');
+                      if (deptSelect) deptSelect.innerHTML = '<option value="">Select department</option>' + deps.map(function (d) {
+                        return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+                      }).join('');
+                    }
+                    if (editForm) {
+                      _deptSelect = editForm.querySelector('select[name="department"]');
+                      if (_deptSelect) _deptSelect.innerHTML = '<option value="">Select department</option>' + deps.map(function (d) {
+                        return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+                      }).join('');
+                    }
+                    _context4.n = 3;
+                    break;
+                  case 2:
+                    _context4.p = 2;
+                    _t5 = _context4.v;
+                    console.warn('Failed to load departments for faculty selects', _t5);
+                  case 3:
+                    return _context4.a(2);
+                }
+              }, _callee4, null, [[0, 2]]);
+            }));
+            return _populateDepartments.apply(this, arguments);
+          };
+          populateDepartments = function _populateDepartments2() {
+            return _populateDepartments.apply(this, arguments);
+          };
+          _context5.p = 1;
+          _context5.n = 2;
+          return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.faculty();
+        case 2:
+          data = _context5.v;
+          renderRows(data);
+          _context5.n = 4;
+          break;
+        case 3:
+          _context5.p = 3;
+          _t6 = _context5.v;
+          console.error('Failed to load faculty', _t6);
+        case 4:
+          // initial population
+          populateDepartments();
+
+          // refresh departments when Settings page adds a new one (same tab)
+          window.addEventListener('settings:departments:updated', populateDepartments);
+
+          // also refresh when Add Faculty modal is opened
+          addBtn = document.querySelector('[data-bs-target="#addFacultyModal"], #addFacultyModalButton');
+          if (addBtn) addBtn.addEventListener('click', populateDepartments);
+          saveBtn = document.getElementById('saveFacultyBtn');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+              var form, id, body, _data, modalEl, _t;
+              return _regenerator().w(function (_context) {
+                while (1) switch (_context.p = _context.n) {
+                  case 0:
+                    form = document.getElementById('editFacultyForm');
+                    id = form.elements['id'].value;
+                    body = Object.fromEntries(new FormData(form).entries());
+                    delete body.id;
+                    Object.keys(body).forEach(function (k) {
+                      if (body[k] === '') delete body[k];
+                    });
+                    _context.p = 1;
+                    _context.n = 2;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.updateFaculty(id, body);
+                  case 2:
+                    _context.n = 3;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.faculty();
+                  case 3:
+                    _data = _context.v;
+                    renderRows(_data);
+                    modalEl = document.getElementById('editFacultyModal');
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.hideModal)(modalEl);
+                    _context.n = 5;
+                    break;
+                  case 4:
+                    _context.p = 4;
+                    _t = _context.v;
+                    alert('Failed to save');
+                    console.error(_t);
+                  case 5:
+                    return _context.a(2);
+                }
+              }, _callee, null, [[1, 4]]);
+            })));
+          }
+          createBtn = document.getElementById('createFacultyBtn');
+          if (createBtn) {
+            createBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+              var form, body, _data2, modalEl, flash, _t2;
+              return _regenerator().w(function (_context2) {
+                while (1) switch (_context2.p = _context2.n) {
+                  case 0:
+                    form = document.getElementById('addFacultyForm');
+                    if (form) {
+                      _context2.n = 1;
+                      break;
+                    }
+                    return _context2.a(2);
+                  case 1:
+                    body = Object.fromEntries(new FormData(form).entries());
+                    _context2.p = 2;
+                    _context2.n = 3;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.createFaculty(body);
+                  case 3:
+                    _context2.n = 4;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.faculty();
+                  case 4:
+                    _data2 = _context2.v;
+                    renderRows(_data2);
+                    // close modal
+                    modalEl = document.getElementById('addFacultyModal');
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.hideModal)(modalEl);
+                    form.reset();
+                    flash = document.getElementById('facultyFlash');
+                    if (flash) {
+                      flash.className = 'alert alert-success';
+                      flash.textContent = 'Faculty created successfully.';
+                    }
+                    _context2.n = 6;
+                    break;
+                  case 5:
+                    _context2.p = 5;
+                    _t2 = _context2.v;
+                    alert('Failed to create faculty: ' + (_t2 && _t2.message ? _t2.message : ''));
+                    console.error(_t2);
+                  case 6:
+                    return _context2.a(2);
+                }
+              }, _callee2, null, [[2, 5]]);
+            })));
+          }
+
+          // delegated delete
+          tbody = document.querySelector('#facultyTable tbody');
+          if (tbody) {
+            tbody.addEventListener('click', /*#__PURE__*/function () {
+              var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
+                var del, arch, edit, id, _data3, row, isInactive, _data4, _row, form, modalEl, _t3, _t4;
+                return _regenerator().w(function (_context3) {
+                  while (1) switch (_context3.p = _context3.n) {
+                    case 0:
+                      del = e.target.closest('.js-delete');
+                      arch = e.target.closest('.js-archive');
+                      edit = e.target.closest('.js-edit');
+                      if (!(!del && !arch && !edit)) {
+                        _context3.n = 1;
+                        break;
+                      }
+                      return _context3.a(2);
+                    case 1:
+                      id = (del || arch || edit).getAttribute('data-id');
+                      if (id) {
+                        _context3.n = 2;
+                        break;
+                      }
+                      return _context3.a(2);
+                    case 2:
+                      if (!del) {
+                        _context3.n = 8;
+                        break;
+                      }
+                      if (confirm('Delete this faculty?')) {
+                        _context3.n = 3;
+                        break;
+                      }
+                      return _context3.a(2);
+                    case 3:
+                      _context3.p = 3;
+                      _context3.n = 4;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.deleteFaculty(id);
+                    case 4:
+                      _context3.n = 5;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.faculty();
+                    case 5:
+                      _data3 = _context3.v;
+                      renderRows(_data3);
+                      _context3.n = 7;
+                      break;
+                    case 6:
+                      _context3.p = 6;
+                      _t3 = _context3.v;
+                      alert('Failed to delete');
+                      console.error(_t3);
+                    case 7:
+                      return _context3.a(2);
+                    case 8:
+                      if (!arch) {
+                        _context3.n = 16;
+                        break;
+                      }
+                      // toggle status only
+                      row = arch.closest('tr');
+                      isInactive = row && row.querySelector('.status-inactive');
+                      _context3.p = 9;
+                      if (!isInactive) {
+                        _context3.n = 11;
+                        break;
+                      }
+                      _context3.n = 10;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.updateFaculty(id, {
+                        status: 'active'
+                      });
+                    case 10:
+                      _context3.n = 12;
+                      break;
+                    case 11:
+                      _context3.n = 12;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.updateFaculty(id, {
+                        status: 'inactive'
+                      });
+                    case 12:
+                      _context3.n = 13;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.faculty();
+                    case 13:
+                      _data4 = _context3.v;
+                      renderRows(_data4);
+                      _context3.n = 15;
+                      break;
+                    case 14:
+                      _context3.p = 14;
+                      _t4 = _context3.v;
+                      alert('Failed to update status');
+                      console.error(_t4);
+                    case 15:
+                      return _context3.a(2);
+                    case 16:
+                      if (edit) {
+                        _row = edit.closest('tr');
+                        form = document.getElementById('editFacultyForm');
+                        if (_row && form) {
+                          form.elements['id'].value = id;
+                          form.elements['name'].value = _row.children[1].textContent.trim();
+                          form.elements['department'].value = _row.children[2].textContent.trim();
+                          form.elements['email'].value = _row.dataset.email || '';
+                          form.elements['status'].value = _row.querySelector('.status-inactive') ? 'inactive' : 'active';
+                          modalEl = document.getElementById('editFacultyModal');
+                          (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.showModal)(modalEl);
+                        }
+                      }
+                    case 17:
+                      return _context3.a(2);
+                  }
+                }, _callee3, null, [[9, 14], [3, 6]]);
+              }));
+              return function (_x) {
+                return _ref3.apply(this, arguments);
+              };
+            }());
+          }
+        case 5:
+          return _context5.a(2);
+      }
+    }, _callee5, null, [[1, 3]]);
+  }));
+  return _initFacultyPage.apply(this, arguments);
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/pages/settings.js":
+/*!********************************************!*\
+  !*** ./resources/js/app/pages/settings.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initSettings: () => (/* binding */ initSettings)
+/* harmony export */ });
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function initSettings() {
+  var buttons = Array.from(document.querySelectorAll('[data-panel]'));
+  var panels = ['#panel-courses', '#panel-departments', '#panel-academic'].map(function (sel) {
+    return document.querySelector(sel);
+  }).filter(Boolean);
+  function activate(target) {
+    panels.forEach(function (p) {
+      return p.classList.add('d-none');
+    });
+    var el = document.querySelector(target);
+    if (el) el.classList.remove('d-none');
+    buttons.forEach(function (b) {
+      if (b.getAttribute('data-panel') === target) {
+        b.classList.remove('btn-outline-secondary');
+        b.classList.add('btn-primary');
+      } else {
+        b.classList.add('btn-outline-secondary');
+        b.classList.remove('btn-primary');
+      }
+    });
+  }
+  buttons.forEach(function (b) {
+    return b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      activate(b.getAttribute('data-panel'));
+    });
+  });
+  // default
+  activate('#panel-courses');
+
+  // Render from API if tables exist
+  renderCourses();
+  renderDepartments();
+  renderAcademicYears();
+
+  // Save handlers
+  var saveCourse = document.getElementById('saveCourseBtn');
+  if (saveCourse) saveCourse.addEventListener('click', createCourse);
+  var saveDept = document.getElementById('saveDeptBtn');
+  if (saveDept) saveDept.addEventListener('click', createDept);
+  var saveAy = document.getElementById('saveAyBtn');
+  if (saveAy) saveAy.addEventListener('click', createAy);
+
+  // Prevent native form submits (use AJAX instead)
+  var fCourse = document.getElementById('addCourseForm');
+  if (fCourse) fCourse.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    createCourse();
+  });
+  var fDept = document.getElementById('addDeptForm');
+  if (fDept) fDept.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    createDept();
+  });
+  var fAy = document.getElementById('addAyForm');
+  if (fAy) fAy.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    createAy();
+  });
+
+  // Global delegated fallback: ensures clicks work even if listeners miss
+  document.addEventListener('click', function (e) {
+    var panelBtn = e.target.closest('[data-panel]');
+    if (panelBtn) {
+      e.preventDefault();
+      activate(panelBtn.getAttribute('data-panel'));
+    }
+  });
+}
+function fetchJSON(_x) {
+  return _fetchJSON.apply(this, arguments);
+}
+function _fetchJSON() {
+  _fetchJSON = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(url) {
+    var res;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          _context.n = 1;
+          return fetch(url, {
+            headers: {
+              'Accept': 'application/json'
+            },
+            cache: 'no-store'
+          });
+        case 1:
+          res = _context.v;
+          if (res.ok) {
+            _context.n = 2;
+            break;
+          }
+          throw new Error('Request failed: ' + res.status);
+        case 2:
+          _context.n = 3;
+          return res.json();
+        case 3:
+          return _context.a(2, _context.v);
+      }
+    }, _callee);
+  }));
+  return _fetchJSON.apply(this, arguments);
+}
+function renderCourses() {
+  return _renderCourses.apply(this, arguments);
+}
+function _renderCourses() {
+  _renderCourses = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+    var table, rows, _t;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.p = _context2.n) {
+        case 0:
+          table = document.querySelector('#panel-courses table tbody');
+          if (table) {
+            _context2.n = 1;
+            break;
+          }
+          return _context2.a(2);
+        case 1:
+          _context2.p = 1;
+          _context2.n = 2;
+          return fetchJSON('/api/settings/courses');
+        case 2:
+          rows = _context2.v;
+          table.innerHTML = '';
+          rows.forEach(function (r) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = "<td>".concat(r.code, "</td><td>").concat(r.name, "</td><td>").concat(r.department || '-', "</td><td>").concat(badge(r.status), "</td><td>-</td>");
+            table.appendChild(tr);
+          });
+          _context2.n = 4;
+          break;
+        case 3:
+          _context2.p = 3;
+          _t = _context2.v;
+        case 4:
+          return _context2.a(2);
+      }
+    }, _callee2, null, [[1, 3]]);
+  }));
+  return _renderCourses.apply(this, arguments);
+}
+function renderDepartments() {
+  return _renderDepartments.apply(this, arguments);
+}
+function _renderDepartments() {
+  _renderDepartments = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+    var table, rows, _t2;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.p = _context3.n) {
+        case 0:
+          table = document.querySelector('#panel-departments table tbody');
+          if (table) {
+            _context3.n = 1;
+            break;
+          }
+          return _context3.a(2);
+        case 1:
+          _context3.p = 1;
+          _context3.n = 2;
+          return fetchJSON('/api/settings/departments');
+        case 2:
+          rows = _context3.v;
+          table.innerHTML = '';
+          rows.forEach(function (r) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = "<td>".concat(r.code, "</td><td>").concat(r.name, "</td><td>").concat(badge(r.status), "</td><td>-</td>");
+            table.appendChild(tr);
+          });
+          _context3.n = 4;
+          break;
+        case 3:
+          _context3.p = 3;
+          _t2 = _context3.v;
+        case 4:
+          return _context3.a(2);
+      }
+    }, _callee3, null, [[1, 3]]);
+  }));
+  return _renderDepartments.apply(this, arguments);
+}
+function renderAcademicYears() {
+  return _renderAcademicYears.apply(this, arguments);
+}
+function _renderAcademicYears() {
+  _renderAcademicYears = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+    var table, rows, _t3;
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.p = _context4.n) {
+        case 0:
+          table = document.querySelector('#panel-academic table tbody');
+          if (table) {
+            _context4.n = 1;
+            break;
+          }
+          return _context4.a(2);
+        case 1:
+          _context4.p = 1;
+          _context4.n = 2;
+          return fetchJSON('/api/settings/academic-years');
+        case 2:
+          rows = _context4.v;
+          table.innerHTML = '';
+          rows.forEach(function (r) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = "<td>".concat(r.year, "</td><td>").concat(badge(r.status), "</td><td>-</td>");
+            table.appendChild(tr);
+          });
+          _context4.n = 4;
+          break;
+        case 3:
+          _context4.p = 3;
+          _t3 = _context4.v;
+        case 4:
+          return _context4.a(2);
+      }
+    }, _callee4, null, [[1, 3]]);
+  }));
+  return _renderAcademicYears.apply(this, arguments);
+}
+function badge(status) {
+  return status === 'active' ? '<span class="status-badge status-active">Active</span>' : '<span class="status-badge status-inactive">Inactive</span>';
+}
+function createCourse() {
+  return _createCourse.apply(this, arguments);
+}
+function _createCourse() {
+  _createCourse = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+    var form, body, btn, res, msg, j, modalEl, _t4;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.p = _context5.n) {
+        case 0:
+          form = document.getElementById('addCourseForm');
+          body = Object.fromEntries(new FormData(form).entries());
+          btn = document.getElementById('saveCourseBtn');
+          if (btn) btn.disabled = true;
+          _context5.p = 1;
+          _context5.n = 2;
+          return fetch('/api/settings/courses', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        case 2:
+          res = _context5.v;
+          if (res.ok) {
+            _context5.n = 4;
+            break;
+          }
+          _context5.n = 3;
+          return res.text();
+        case 3:
+          msg = _context5.v;
+          try {
+            j = JSON.parse(msg);
+            msg = j.message || JSON.stringify(j.errors || j);
+          } catch (_) {}
+          throw new Error(msg || 'HTTP ' + res.status);
+        case 4:
+          _context5.n = 5;
+          return renderCourses();
+        case 5:
+          modalEl = document.getElementById('addCourseModal');
+          if (modalEl) {
+            modalEl.classList.remove('show');
+            modalEl.style.display = 'none';
+            document.querySelectorAll('.modal-backdrop').forEach(function (b) {
+              return b.remove();
+            });
+            document.body.classList.remove('modal-open');
+          }
+          form.reset();
+          // refresh dashboard stats immediately when available
+          refreshDashboardStats();
+          _context5.n = 7;
+          break;
+        case 6:
+          _context5.p = 6;
+          _t4 = _context5.v;
+          alert('Failed to add course: ' + (_t4 && _t4.message ? _t4.message : ''));
+          console.error(_t4);
+        case 7:
+          _context5.p = 7;
+          if (btn) btn.disabled = false;
+          return _context5.f(7);
+        case 8:
+          return _context5.a(2);
+      }
+    }, _callee5, null, [[1, 6, 7, 8]]);
+  }));
+  return _createCourse.apply(this, arguments);
+}
+function createDept() {
+  return _createDept.apply(this, arguments);
+}
+function _createDept() {
+  _createDept = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+    var form, body, btn, res, msg, j, modalEl, _t5;
+    return _regenerator().w(function (_context6) {
+      while (1) switch (_context6.p = _context6.n) {
+        case 0:
+          form = document.getElementById('addDeptForm');
+          body = Object.fromEntries(new FormData(form).entries());
+          btn = document.getElementById('saveDeptBtn');
+          if (btn) btn.disabled = true;
+          _context6.p = 1;
+          _context6.n = 2;
+          return fetch('/api/settings/departments', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        case 2:
+          res = _context6.v;
+          if (res.ok) {
+            _context6.n = 4;
+            break;
+          }
+          _context6.n = 3;
+          return res.text();
+        case 3:
+          msg = _context6.v;
+          try {
+            j = JSON.parse(msg);
+            msg = j.message || JSON.stringify(j.errors || j);
+          } catch (_) {}
+          throw new Error(msg || 'HTTP ' + res.status);
+        case 4:
+          _context6.n = 5;
+          return renderDepartments();
+        case 5:
+          modalEl = document.getElementById('addDeptModal');
+          if (modalEl) {
+            modalEl.classList.remove('show');
+            modalEl.style.display = 'none';
+            document.querySelectorAll('.modal-backdrop').forEach(function (b) {
+              return b.remove();
+            });
+            document.body.classList.remove('modal-open');
+          }
+          form.reset();
+          // refresh dashboard stats immediately when available
+          refreshDashboardStats();
+          // notify other pages in this tab that departments changed
+          try {
+            window.dispatchEvent(new CustomEvent('settings:departments:updated'));
+          } catch (_) {}
+          _context6.n = 7;
+          break;
+        case 6:
+          _context6.p = 6;
+          _t5 = _context6.v;
+          alert('Failed to add department: ' + (_t5 && _t5.message ? _t5.message : ''));
+          console.error(_t5);
+        case 7:
+          _context6.p = 7;
+          if (btn) btn.disabled = false;
+          return _context6.f(7);
+        case 8:
+          return _context6.a(2);
+      }
+    }, _callee6, null, [[1, 6, 7, 8]]);
+  }));
+  return _createDept.apply(this, arguments);
+}
+function createAy() {
+  return _createAy.apply(this, arguments);
+} // helper: fetch /api/stats and update dashboard elements if present
+function _createAy() {
+  _createAy = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
+    var form, body, btn, res, msg, j, modalEl, _t6;
+    return _regenerator().w(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
+        case 0:
+          form = document.getElementById('addAyForm');
+          body = Object.fromEntries(new FormData(form).entries());
+          btn = document.getElementById('saveAyBtn');
+          if (btn) btn.disabled = true;
+          _context7.p = 1;
+          _context7.n = 2;
+          return fetch('/api/settings/academic-years', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        case 2:
+          res = _context7.v;
+          if (res.ok) {
+            _context7.n = 4;
+            break;
+          }
+          _context7.n = 3;
+          return res.text();
+        case 3:
+          msg = _context7.v;
+          try {
+            j = JSON.parse(msg);
+            msg = j.message || JSON.stringify(j.errors || j);
+          } catch (_) {}
+          throw new Error(msg || 'HTTP ' + res.status);
+        case 4:
+          _context7.n = 5;
+          return renderAcademicYears();
+        case 5:
+          modalEl = document.getElementById('addAyModal');
+          if (modalEl) {
+            modalEl.classList.remove('show');
+            modalEl.style.display = 'none';
+            document.querySelectorAll('.modal-backdrop').forEach(function (b) {
+              return b.remove();
+            });
+            document.body.classList.remove('modal-open');
+          }
+          form.reset();
+          // refresh dashboard stats immediately when available
+          refreshDashboardStats();
+          _context7.n = 7;
+          break;
+        case 6:
+          _context7.p = 6;
+          _t6 = _context7.v;
+          alert('Failed to add academic year: ' + (_t6 && _t6.message ? _t6.message : ''));
+          console.error(_t6);
+        case 7:
+          _context7.p = 7;
+          if (btn) btn.disabled = false;
+          return _context7.f(7);
+        case 8:
+          return _context7.a(2);
+      }
+    }, _callee7, null, [[1, 6, 7, 8]]);
+  }));
+  return _createAy.apply(this, arguments);
+}
+function refreshDashboardStats() {
+  return _refreshDashboardStats.apply(this, arguments);
+}
+function _refreshDashboardStats() {
+  _refreshDashboardStats = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
+    var res, s, set, year, _t7;
+    return _regenerator().w(function (_context8) {
+      while (1) switch (_context8.p = _context8.n) {
+        case 0:
+          _context8.p = 0;
+          _context8.n = 1;
+          return fetch('/api/stats', {
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+        case 1:
+          res = _context8.v;
+          if (res.ok) {
+            _context8.n = 2;
+            break;
+          }
+          return _context8.a(2);
+        case 2:
+          _context8.n = 3;
+          return res.json();
+        case 3:
+          s = _context8.v;
+          set = function set(id, val) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = val;
+          };
+          set('stat-students', s.students);
+          set('stat-faculty', s.faculty);
+          set('stat-courses', s.courses);
+          set('stat-departments', s.departments);
+          set('stat-pending', s.pending_enrollments);
+          set('stat-status', s.system_status);
+          year = document.getElementById('stat-year');
+          if (year) year.textContent = s.year;
+          _context8.n = 5;
+          break;
+        case 4:
+          _context8.p = 4;
+          _t7 = _context8.v;
+        case 5:
+          return _context8.a(2);
+      }
+    }, _callee8, null, [[0, 4]]);
+  }));
+  return _refreshDashboardStats.apply(this, arguments);
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/pages/students.js":
+/*!********************************************!*\
+  !*** ./resources/js/app/pages/students.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   initStudentsPage: () => (/* binding */ initStudentsPage)
+/* harmony export */ });
+/* harmony import */ var _api_client__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/client */ "./resources/js/app/api/client.js");
+/* harmony import */ var _utils_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/dom */ "./resources/js/app/utils/dom.js");
+/* harmony import */ var _components_studentsTable__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/studentsTable */ "./resources/js/app/components/studentsTable.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+// using shared dom utils
+
+var renderRows = _components_studentsTable__WEBPACK_IMPORTED_MODULE_2__.renderStudentRows;
+function initStudentsPage() {
+  return _initStudentsPage.apply(this, arguments);
+}
+function _initStudentsPage() {
+  _initStudentsPage = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+    var data, deps, courses, deptFilterEl, courseFilterEl, addForm, editForm, deptSelect, courseSelect, _deptSelect, createBtn, tbody, saveBtn, _t5, _t6;
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.p = _context4.n) {
+        case 0:
+          _context4.p = 0;
+          _context4.n = 1;
+          return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.students();
+        case 1:
+          data = _context4.v;
+          renderRows(data);
+          _context4.n = 3;
+          break;
+        case 2:
+          _context4.p = 2;
+          _t5 = _context4.v;
+          console.error('Failed to load students', _t5);
+        case 3:
+          _context4.p = 3;
+          _context4.n = 4;
+          return fetch('/api/settings/departments', {
+            headers: {
+              'Accept': 'application/json'
+            }
+          }).then(function (r) {
+            return r.ok ? r.json() : [];
+          });
+        case 4:
+          deps = _context4.v;
+          _context4.n = 5;
+          return fetch('/api/settings/courses', {
+            headers: {
+              'Accept': 'application/json'
+            }
+          }).then(function (r) {
+            return r.ok ? r.json() : [];
+          });
+        case 5:
+          courses = _context4.v;
+          deptFilterEl = document.getElementById('deptFilter');
+          courseFilterEl = document.getElementById('courseFilter');
+          addForm = document.getElementById('addStudentForm');
+          editForm = document.getElementById('editStudentForm');
+          if (deptFilterEl) {
+            // preserve 'All' option
+            deptFilterEl.innerHTML = '<option value="">All</option>' + deps.map(function (d) {
+              return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+            }).join('');
+          }
+          if (courseFilterEl) {
+            courseFilterEl.innerHTML = '<option value="">All</option>' + courses.map(function (c) {
+              return "<option value=\"".concat(c.code || c.name || c, "\">").concat(c.code || c.name || c, "</option>");
+            }).join('');
+          }
+          if (addForm) {
+            deptSelect = addForm.querySelector('select[name="dept"]');
+            courseSelect = addForm.querySelector('select[name="course"]');
+            if (deptSelect) deptSelect.innerHTML = '<option value="">Select department</option>' + deps.map(function (d) {
+              return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+            }).join('');
+            if (courseSelect) courseSelect.innerHTML = '<option value="">Select course</option>' + courses.map(function (c) {
+              return "<option value=\"".concat(c.code || c.name || c, "\">").concat(c.code || c.name || c, "</option>");
+            }).join('');
+          }
+          if (editForm) {
+            _deptSelect = editForm.querySelector('select[name="dept"]');
+            if (_deptSelect) _deptSelect.innerHTML = '<option value="">Select department</option>' + deps.map(function (d) {
+              return "<option value=\"".concat(d.code || d.name || d, "\">").concat(d.code || d.name || d, "</option>");
+            }).join('');
+          }
+          _context4.n = 7;
+          break;
+        case 6:
+          _context4.p = 6;
+          _t6 = _context4.v;
+          console.warn('Failed to load departments/courses for selects', _t6);
+        case 7:
+          createBtn = document.getElementById('createStudentBtn');
+          if (createBtn) {
+            createBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+              var form, data, body, rows, _t;
+              return _regenerator().w(function (_context) {
+                while (1) switch (_context.p = _context.n) {
+                  case 0:
+                    form = document.getElementById('addStudentForm');
+                    if (form) {
+                      _context.n = 1;
+                      break;
+                    }
+                    return _context.a(2);
+                  case 1:
+                    data = Object.fromEntries(new FormData(form).entries());
+                    body = {
+                      student_no: data.student_no,
+                      name: "".concat(data.first, " ").concat(data.last).trim(),
+                      email: data.email,
+                      course: data.course || '-',
+                      dept: data.dept || '-',
+                      status: 'active'
+                    };
+                    _context.p = 2;
+                    _context.n = 3;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.createStudent(body);
+                  case 3:
+                    _context.n = 4;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.students();
+                  case 4:
+                    rows = _context.v;
+                    renderRows(rows);
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.hideModal)(document.getElementById('addStudentModal'));
+                    form.reset();
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.flashSuccess)('studentsFlash', 'Student created successfully.');
+                    _context.n = 6;
+                    break;
+                  case 5:
+                    _context.p = 5;
+                    _t = _context.v;
+                    alert('Failed to create student: ' + (_t && _t.message ? _t.message : ''));
+                    console.error(_t);
+                  case 6:
+                    return _context.a(2);
+                }
+              }, _callee, null, [[2, 5]]);
+            })));
+          }
+          tbody = document.querySelector('#studentsTable tbody');
+          if (tbody) {
+            tbody.addEventListener('click', /*#__PURE__*/function () {
+              var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(e) {
+                var del, arch, edit, id, rows, row, isInactive, _rows, _row, form, yl, modalEl, _t2, _t3;
+                return _regenerator().w(function (_context2) {
+                  while (1) switch (_context2.p = _context2.n) {
+                    case 0:
+                      del = e.target.closest('.js-delete');
+                      arch = e.target.closest('.js-archive');
+                      edit = e.target.closest('.js-edit');
+                      if (!(!del && !arch && !edit)) {
+                        _context2.n = 1;
+                        break;
+                      }
+                      return _context2.a(2);
+                    case 1:
+                      id = (del || arch || edit).getAttribute('data-id');
+                      if (id) {
+                        _context2.n = 2;
+                        break;
+                      }
+                      return _context2.a(2);
+                    case 2:
+                      if (!del) {
+                        _context2.n = 8;
+                        break;
+                      }
+                      if (confirm('Delete this student?')) {
+                        _context2.n = 3;
+                        break;
+                      }
+                      return _context2.a(2);
+                    case 3:
+                      _context2.p = 3;
+                      _context2.n = 4;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.deleteStudent(id);
+                    case 4:
+                      _context2.n = 5;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.students();
+                    case 5:
+                      rows = _context2.v;
+                      renderRows(rows);
+                      _context2.n = 7;
+                      break;
+                    case 6:
+                      _context2.p = 6;
+                      _t2 = _context2.v;
+                      alert('Failed to delete');
+                      console.error(_t2);
+                    case 7:
+                      return _context2.a(2);
+                    case 8:
+                      if (!arch) {
+                        _context2.n = 16;
+                        break;
+                      }
+                      row = arch.closest('tr');
+                      isInactive = row && row.querySelector('.status-inactive');
+                      _context2.p = 9;
+                      if (!isInactive) {
+                        _context2.n = 11;
+                        break;
+                      }
+                      _context2.n = 10;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.restoreStudent(id);
+                    case 10:
+                      _context2.n = 12;
+                      break;
+                    case 11:
+                      _context2.n = 12;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.updateStudent(id, {
+                        status: 'inactive'
+                      });
+                    case 12:
+                      _context2.n = 13;
+                      return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.students();
+                    case 13:
+                      _rows = _context2.v;
+                      renderRows(_rows);
+                      _context2.n = 15;
+                      break;
+                    case 14:
+                      _context2.p = 14;
+                      _t3 = _context2.v;
+                      alert('Failed to update status');
+                      console.error(_t3);
+                    case 15:
+                      return _context2.a(2);
+                    case 16:
+                      if (edit) {
+                        _row = edit.closest('tr');
+                        form = document.getElementById('editStudentForm');
+                        if (_row && form) {
+                          form.elements['id'].value = id;
+                          form.elements['name'].value = _row.children[1].textContent.trim();
+                          form.elements['course'].value = _row.children[2].textContent.trim();
+                          form.elements['dept'].value = _row.children[3].textContent.trim();
+                          form.elements['status'].value = _row.querySelector('.status-inactive') ? 'inactive' : 'active';
+                          // Map the year level cell (index 4)
+                          yl = _row.children[4] ? _row.children[4].textContent.trim() : '';
+                          if (form.elements['year_level']) form.elements['year_level'].value = yl && yl !== '-' ? yl : '';
+                          modalEl = document.getElementById('editStudentModal');
+                          (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.showModal)(modalEl);
+                        }
+                      }
+                    case 17:
+                      return _context2.a(2);
+                  }
+                }, _callee2, null, [[9, 14], [3, 6]]);
+              }));
+              return function (_x) {
+                return _ref2.apply(this, arguments);
+              };
+            }());
+          }
+          saveBtn = document.getElementById('saveStudentBtn');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+              var form, id, body, rows, modalEl, _t4;
+              return _regenerator().w(function (_context3) {
+                while (1) switch (_context3.p = _context3.n) {
+                  case 0:
+                    form = document.getElementById('editStudentForm');
+                    id = form.elements['id'].value;
+                    body = Object.fromEntries(new FormData(form).entries());
+                    delete body.id;
+                    Object.keys(body).forEach(function (k) {
+                      if (body[k] === '') delete body[k];
+                    });
+                    _context3.p = 1;
+                    _context3.n = 2;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.updateStudent(id, body);
+                  case 2:
+                    _context3.n = 3;
+                    return _api_client__WEBPACK_IMPORTED_MODULE_0__.API.students();
+                  case 3:
+                    rows = _context3.v;
+                    renderRows(rows);
+                    modalEl = document.getElementById('editStudentModal');
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.hideModal)(modalEl);
+                    (0,_utils_dom__WEBPACK_IMPORTED_MODULE_1__.flashSuccess)('studentsFlash', 'Student updated successfully.');
+                    _context3.n = 5;
+                    break;
+                  case 4:
+                    _context3.p = 4;
+                    _t4 = _context3.v;
+                    alert('Failed to save');
+                    console.error(_t4);
+                  case 5:
+                    return _context3.a(2);
+                }
+              }, _callee3, null, [[1, 4]]);
+            })));
+          }
+        case 8:
+          return _context4.a(2);
+      }
+    }, _callee4, null, [[3, 6], [0, 2]]);
+  }));
+  return _initStudentsPage.apply(this, arguments);
+}
+
+/***/ }),
+
+/***/ "./resources/js/app/utils/dom.js":
+/*!***************************************!*\
+  !*** ./resources/js/app/utils/dom.js ***!
+  \***************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   flashSuccess: () => (/* binding */ flashSuccess),
+/* harmony export */   hideModal: () => (/* binding */ hideModal),
+/* harmony export */   showModal: () => (/* binding */ showModal)
+/* harmony export */ });
+function showModal(modalEl) {
+  if (!modalEl) return;
+  if (window.bootstrap && window.bootstrap.Modal) {
+    window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  } else {
+    modalEl.style.display = 'block';
+    modalEl.removeAttribute('aria-hidden');
+    modalEl.classList.add('show');
+    var backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop fade show';
+    document.body.appendChild(backdrop);
+    document.body.classList.add('modal-open');
+    modalEl.querySelectorAll('[data-bs-dismiss="modal"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        return hideModal(modalEl);
+      });
+    });
+  }
+}
+function hideModal(modalEl) {
+  if (!modalEl) return;
+  try {
+    if (window.bootstrap && window.bootstrap.Modal) {
+      window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+      return;
+    }
+  } catch (_) {}
+  modalEl.classList.remove('show');
+  modalEl.setAttribute('aria-hidden', 'true');
+  modalEl.style.display = 'none';
+  document.body.classList.remove('modal-open');
+  document.querySelectorAll('.modal-backdrop').forEach(function (b) {
+    return b.remove();
+  });
+}
+function flashSuccess(elementId, message) {
+  var el = document.getElementById(elementId);
+  if (!el) return;
+  el.className = 'alert alert-success';
+  el.textContent = message;
+  setTimeout(function () {
+    el.className = 'd-none';
+    el.textContent = '';
+  }, 2500);
+}
+
 /***/ }),
 
 /***/ "./resources/js/bootstrap.js":
